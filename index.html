@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reposición · Salta Sex Shop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,900&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --magenta:#DD01D0;
+    --magenta-soft:#ff3af0;
+    --ink:#0A0A0A;
+    --panel:#141216;
+    --panel-2:#1c191f;
+    --line:#2a262e;
+    --line-2:#3a343f;
+    --text:#f3eef4;
+    --muted:#9a8fa0;
+    --ok:#2ec27e;
+    --warn:#ffb020;
+    --bad:#ff5470;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--ink);color:var(--text);font-family:'DM Sans',system-ui,sans-serif;font-weight:300;-webkit-font-smoothing:antialiased}
+  a{color:var(--magenta-soft)}
+  .wrap{max-width:1220px;margin:0 auto;padding:26px 22px 90px}
+
+  header.top{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+  .brand h1{font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:clamp(26px,4vw,40px);line-height:.95;letter-spacing:-.5px}
+  .brand h1 span{color:var(--magenta)}
+  .brand p{color:var(--muted);font-size:13px;margin-top:6px;letter-spacing:.3px}
+  .statechip{font-size:12px;color:var(--muted);text-align:right;line-height:1.5}
+  .statechip b{color:var(--text);font-weight:500}
+
+  nav.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}
+  nav.tabs button{background:var(--panel);border:1px solid var(--line);color:var(--muted);padding:10px 16px;border-radius:999px;font-family:'DM Sans';font-size:13.5px;font-weight:500;cursor:pointer;transition:.15s}
+  nav.tabs button:hover{border-color:var(--line-2);color:var(--text)}
+  nav.tabs button.active{background:var(--magenta);border-color:var(--magenta);color:#fff}
+  nav.tabs button .n{display:inline-block;min-width:20px;text-align:center;background:rgba(255,255,255,.14);border-radius:6px;padding:1px 5px;margin-left:7px;font-size:11px}
+  nav.tabs button.active .n{background:rgba(0,0,0,.22)}
+
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .panel + .panel{margin-top:18px}
+  h2.sec{font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:22px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:13.5px;margin-bottom:18px;max-width:70ch;line-height:1.5}
+
+  .btn{display:inline-flex;align-items:center;gap:8px;background:var(--magenta);color:#fff;border:none;padding:11px 18px;border-radius:10px;font-family:'DM Sans';font-weight:500;font-size:14px;cursor:pointer;transition:.15s}
+  .btn:hover{filter:brightness(1.08)}
+  .btn.ghost{background:transparent;border:1px solid var(--line-2);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--magenta);color:var(--magenta-soft)}
+  .btn.sm{padding:7px 12px;font-size:12.5px;border-radius:8px}
+  .btn:disabled{opacity:.4;cursor:not-allowed;filter:none}
+
+  .drop{border:2px dashed var(--line-2);border-radius:var(--radius);padding:40px 20px;text-align:center;color:var(--muted);transition:.15s;cursor:pointer}
+  .drop:hover,.drop.drag{border-color:var(--magenta);color:var(--text);background:rgba(221,1,208,.05)}
+  .drop b{color:var(--text);font-weight:500}
+  .drop small{display:block;margin-top:8px;font-size:12px}
+
+  .grid-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-top:6px}
+  .field label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.6px}
+  select,input[type=text],input[type=number]{width:100%;background:var(--panel-2);border:1px solid var(--line-2);color:var(--text);border-radius:9px;padding:9px 11px;font-family:'DM Sans';font-size:14px}
+  select:focus,input:focus{outline:none;border-color:var(--magenta)}
+  input[type=number]{text-align:right}
+
+  .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .toolbar .search{flex:1;min-width:200px}
+  .toolbar .spacer{flex:1}
+  .chk{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;color:var(--muted);cursor:pointer;user-select:none}
+  .chk input{width:16px;height:16px;accent-color:var(--magenta)}
+
+  .tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;max-height:62vh}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  thead th{position:sticky;top:0;background:var(--panel-2);text-align:left;padding:11px 12px;font-weight:500;color:var(--muted);border-bottom:1px solid var(--line);white-space:nowrap;z-index:2}
+  #pisoTable thead th[data-sort]{cursor:pointer;user-select:none;transition:color .12s}
+  #pisoTable thead th[data-sort]:hover{color:var(--text)}
+  thead th.num{text-align:right}
+  tbody td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tbody tr:hover{background:rgba(255,255,255,.02)}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  td.name{max-width:340px}
+  td.name b{font-weight:500}
+  td.name small{color:var(--muted);display:block;font-size:11.5px}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--muted)}
+  .cellinput{width:84px;background:var(--panel-2);border:1px solid var(--line-2);color:var(--text);border-radius:7px;padding:6px 8px;text-align:right;font-size:13px}
+  .cellinput:focus{outline:none;border-color:var(--magenta)}
+  .cellinput.set{border-color:rgba(221,1,208,.55)}
+  .cellinput.pedir{width:76px;color:var(--magenta-soft);font-weight:500}
+  .cellinput.pedir.set{background:rgba(221,1,208,.12);border-color:var(--magenta)}
+  input.ptext.echo{border-color:var(--warn);background:rgba(255,176,32,.08)}
+  .badge-need{color:var(--warn);font-weight:500}
+  .badge-ok{color:var(--muted)}
+  .neg{color:var(--bad)}
+
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .stat{background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 16px;min-width:130px}
+  .stat .k{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  .stat .v{font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:26px;margin-top:2px}
+  .stat .v.mag{color:var(--magenta-soft)}
+
+  .grouphead{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--panel-2);border:1px solid var(--line);border-left:3px solid var(--magenta);border-radius:10px;padding:12px 16px;margin:18px 0 0}
+  .grouphead h3{font-size:16px;font-weight:500}
+  .grouphead .meta{font-size:12.5px;color:var(--muted)}
+  .grouphead .meta b{color:var(--text);font-weight:500}
+
+  .empty{text-align:center;color:var(--muted);padding:44px 16px;font-size:14px}
+  .empty b{color:var(--text);display:block;font-size:16px;margin-bottom:6px;font-weight:500}
+
+  .hint{font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5}
+  .hint code{background:var(--panel-2);border:1px solid var(--line);padding:1px 6px;border-radius:5px;color:var(--magenta-soft);font-size:12px}
+
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .danger{color:var(--bad)}
+  .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--panel-2);border:1px solid var(--line-2);color:var(--text);padding:12px 20px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:99}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .hidden{display:none!important}
+
+  @media print{
+    body{background:#fff;color:#111}
+    .wrap{max-width:100%;padding:0}
+    nav.tabs,header.top,.toolbar,.no-print,.drop{display:none!important}
+    .panel{border:none;background:#fff;padding:0}
+    .grouphead{background:#f4f4f4;border-color:#ddd;border-left:3px solid var(--magenta);color:#111}
+    .grouphead h3,.grouphead .meta,.grouphead .meta b{color:#111}
+    .tablewrap{max-height:none;border-color:#ccc}
+    thead th{background:#f4f4f4;color:#333;border-color:#ccc}
+    tbody td{border-color:#e2e2e2}
+    h2.sec,.stat .v{color:#111}
+    .stat{border-color:#ddd;background:#fafafa}
+    .print-title{display:block!important}
+  }
+  .print-title{display:none;font-family:'Playfair Display',serif;font-style:italic;font-weight:900;font-size:24px;margin-bottom:4px}
+  .print-title small{display:block;font-family:'DM Sans';font-style:normal;font-weight:400;font-size:12px;color:#555;margin-top:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <h1>Reposición <span>·</span> Salta Sex Shop</h1>
+      <p>Compará stock actual contra stock de piso y generá órdenes de compra por marca o proveedor.</p>
+    </div>
+    <div class="statechip" id="statechip">Sin datos cargados</div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="cargar" class="active">1 · Cargar stock</button>
+    <button data-tab="piso">2 · Stock de piso <span class="n" id="nPiso">0</span></button>
+    <button data-tab="prov">3 · Proveedores <span class="n" id="nProv">0</span></button>
+    <button data-tab="orden">4 · Órdenes <span class="n" id="nOrden">0</span></button>
+  </nav>
+
+  <!-- ============ TAB 1: CARGAR ============ -->
+  <section id="tab-cargar">
+    <div class="panel">
+      <h2 class="sec">Cargar stock actual</h2>
+      <p class="sub">Subí el CSV de stock de Tienda Nube. El sistema detecta el delimitador y las columnas automáticamente; después confirmás el mapeo. El stock de piso y los proveedores que cargues quedan guardados, así que solo re-subís este archivo cada vez que quieras recalcular.</p>
+      <div class="drop" id="drop">
+        <b>Arrastrá el CSV acá</b> o hacé clic para elegir el archivo
+        <small>.csv exportado de Tienda Nube (o cualquier CSV con SKU, nombre, marca y stock)</small>
+      </div>
+      <input type="file" id="file" accept=".csv,text/csv" class="hidden">
+
+      <div id="mapArea" class="hidden" style="margin-top:22px">
+        <h2 class="sec" style="font-size:18px">Mapeo de columnas</h2>
+        <p class="sub" style="margin-bottom:12px">Confirmá qué columna corresponde a cada campo. Lo que detecté está preseleccionado.</p>
+        <div class="grid-map">
+          <div class="field"><label>SKU / Código</label><select id="colSku"></select></div>
+          <div class="field"><label>Nombre</label><select id="colName"></select></div>
+          <div class="field"><label>Marca</label><select id="colBrand"></select></div>
+          <div class="field"><label>Stock actual</label><select id="colStock"></select></div>
+          <div class="field"><label>Proveedor (opcional)</label><select id="colProv"></select></div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:16px;flex-wrap:wrap;align-items:center">
+          <label class="chk"><input type="checkbox" id="ffill" checked> Rellenar Marca/Nombre vacíos con la fila de arriba (variantes)</label>
+        </div>
+        <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" id="applyMap">Cargar artículos</button>
+          <span class="hint" id="mapInfo"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAB 2: PISO ============ -->
+  <section id="tab-piso" class="hidden">
+    <div class="panel">
+      <h2 class="sec">Stock de piso (nivel objetivo)</h2>
+      <p class="sub">Definí para cada artículo cuánto querés mantener en piso. La reposición es <code style="background:var(--panel-2);padding:1px 6px;border-radius:5px">piso − actual</code>. Se guarda automáticamente por SKU y persiste entre cargas de CSV. Cargalo una vez y listo.</p>
+      <div class="toolbar no-print">
+        <div class="search"><input type="text" id="pisoSearch" placeholder="Buscar por nombre, SKU o marca…"></div>
+        <label class="chk"><input type="checkbox" id="pisoOnlyUnset"> Solo sin piso definido</label>
+        <div class="spacer"></div>
+        <button class="btn ghost sm" id="bulkPisoBtn">Fijar piso a filtrados…</button>
+        <button class="btn ghost sm" id="importPisoBtn">Importar piso (CSV)</button>
+        <button class="btn ghost sm" id="exportPisoBtn">Exportar piso (CSV)</button>
+        <input type="file" id="importPisoFile" accept=".csv" class="hidden">
+      </div>
+      <div class="tablewrap">
+        <table id="pisoTable">
+          <thead>
+            <tr>
+              <th data-sort="name">Artículo</th><th data-sort="brand">Marca</th>
+              <th class="num" data-sort="actual">Actual</th><th class="num" data-sort="piso">Piso</th><th class="num" data-sort="need">Repone</th>
+            </tr>
+          </thead>
+          <tbody id="pisoBody"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="pisoCount"></p>
+    </div>
+  </section>
+
+  <!-- ============ TAB 3: PROVEEDORES ============ -->
+  <section id="tab-prov" class="hidden">
+    <div class="panel">
+      <h2 class="sec">Marca → Proveedor</h2>
+      <p class="sub">Tienda Nube exporta la marca pero casi nunca el proveedor. Asigná a cada marca su distribuidor para poder agrupar las órdenes por proveedor. Se guarda y persiste. <b style="color:var(--text);font-weight:500">Lo que cargues acá manda siempre</b>; si una marca queda sin mapear y el CSV trae columna de proveedor, se usa esa solo como respaldo.</p>
+      <div class="toolbar no-print">
+        <div class="search"><input type="text" id="provSearch" placeholder="Buscar marca…"></div>
+        <label class="chk"><input type="checkbox" id="provOnlyUnset"> Solo sin proveedor</label>
+        <label class="chk"><input type="checkbox" id="provEchoOnly"> Solo proveedor = marca (revisar)</label>
+      </div>
+      <div class="tablewrap">
+        <table id="provTable">
+          <thead><tr><th>Marca</th><th class="num">Artículos</th><th>Proveedor</th></tr></thead>
+          <tbody id="provBody"></tbody>
+        </table>
+      </div>
+      <p class="hint" id="provCount"></p>
+    </div>
+  </section>
+
+  <!-- ============ TAB 4: ORDENES ============ -->
+  <section id="tab-orden" class="hidden">
+    <div class="panel">
+      <div class="toolbar no-print" style="margin-bottom:20px">
+        <div class="field" style="min-width:180px">
+          <label>Agrupar por</label>
+          <select id="groupBy"><option value="prov">Proveedor</option><option value="brand">Marca</option></select>
+        </div>
+        <div class="spacer"></div>
+        <button class="btn ghost sm" id="resetPedirBtn">Restablecer cantidades</button>
+        <button class="btn ghost sm" id="exportOrdenBtn">Exportar orden (CSV)</button>
+        <button class="btn sm" id="printOrdenBtn">Imprimir / PDF</button>
+      </div>
+      <div class="print-title" id="printTitle">Orden de compra · Salta Sex Shop<small id="printSub"></small></div>
+      <div class="stats" id="ordenStats"></div>
+      <div id="ordenBody"></div>
+    </div>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  const LS_PISO="ss_repos_piso_v1";
+  const LS_PROV="ss_repos_prov_v1";
+  const LS_MAP="ss_repos_map_v1";
+  const LS_PEDIR="ss_repos_pedir_v1";
+
+  const $=s=>document.querySelector(s);
+  const $$=s=>Array.from(document.querySelectorAll(s));
+  const norm=s=>(s||"").toString().normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+  const toInt=v=>{ if(v==null)return 0; const n=parseInt(v.toString().replace(/[^\d\-]/g,""),10); return isNaN(n)?0:n; };
+  const esc=s=>(s==null?"":s.toString()).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+  let ITEMS=[];          // {sku,name,brand,prov,actual}
+  let pisoSort={col:null,dir:1};  // ordenamiento de la tabla Stock de piso
+  let HEADERS=[];
+  let RAW=[];            // array of row objects
+  let piso=load(LS_PISO,{});     // sku -> number
+  let provMap=load(LS_PROV,{});  // brand(norm) -> proveedor string  (display key = original brand)
+  let pedir=load(LS_PEDIR,{});   // sku -> cantidad manual a pedir (override del cálculo automático)
+  let brandDisplay={};   // normBrand -> original brand text
+
+  function load(k,def){ try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch(e){return def;} }
+  function save(k,v){ try{localStorage.setItem(k,JSON.stringify(v));}catch(e){toast("No se pudo guardar (localStorage). Abrí el archivo guardado en tu navegador.");} }
+  let toastT;
+  function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove("show"),2600); }
+
+  /* ---------- CSV parse ---------- */
+  function detectDelim(line){
+    const c=[",",";","\t","|"]; let best=",",bc=-1;
+    for(const d of c){ const n=line.split(d).length; if(n>bc){bc=n;best=d;} }
+    return best;
+  }
+  function parseCSV(text){
+    text=text.replace(/^\uFEFF/,"");
+    const nl=text.indexOf("\n");
+    const header=(nl>=0?text.slice(0,nl):text).replace(/\r$/,"");
+    const delim=detectDelim(header);
+    const rows=[]; let cur=[],field="",inQ=false;
+    for(let i=0;i<text.length;i++){
+      const ch=text[i];
+      if(inQ){
+        if(ch==='"'){ if(text[i+1]==='"'){field+='"';i++;} else inQ=false; }
+        else field+=ch;
+      }else{
+        if(ch==='"')inQ=true;
+        else if(ch===delim){cur.push(field);field="";}
+        else if(ch==="\n"){cur.push(field);rows.push(cur);cur=[];field="";}
+        else if(ch==="\r"){}
+        else field+=ch;
+      }
+    }
+    if(field.length||cur.length){cur.push(field);rows.push(cur);}
+    return rows.filter(r=>r.length>1||(r.length===1&&r[0].trim()!==""));
+  }
+
+  function guessCol(headers,cands){
+    const H=headers.map(norm);
+    for(const c of cands){ const i=H.findIndex(h=>h===c); if(i>=0)return i; }
+    for(const c of cands){ const i=H.findIndex(h=>h.includes(c)); if(i>=0)return i; }
+    return -1;
+  }
+
+  /* ---------- File load ---------- */
+  const drop=$("#drop"), fileInput=$("#file");
+  drop.addEventListener("click",()=>fileInput.click());
+  ["dragover","dragenter"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.add("drag");}));
+  ["dragleave","drop"].forEach(e=>drop.addEventListener(e,ev=>{ev.preventDefault();drop.classList.remove("drag");}));
+  drop.addEventListener("drop",ev=>{ const f=ev.dataTransfer.files[0]; if(f)readFile(f); });
+  fileInput.addEventListener("change",ev=>{ const f=ev.target.files[0]; if(f)readFile(f); });
+
+  function readFile(f){
+    const r=new FileReader();
+    r.onload=()=>{ try{ ingest(r.result); }catch(e){ toast("No se pudo leer el CSV."); console.error(e); } };
+    r.readAsText(f,"UTF-8");
+  }
+
+  function ingest(text){
+    const rows=parseCSV(text);
+    if(rows.length<2){ toast("El CSV parece vacío."); return; }
+    HEADERS=rows[0].map(h=>h.trim());
+    RAW=rows.slice(1).map(r=>{ const o={}; HEADERS.forEach((h,i)=>o[h]=(r[i]!=null?r[i].trim():"")); return o; });
+    buildMapUI();
+    $("#mapArea").classList.remove("hidden");
+    $("#mapInfo").textContent=RAW.length+" filas leídas · "+HEADERS.length+" columnas";
+    drop.querySelector("b").textContent="✓ "+RAW.length+" filas cargadas — reemplazá el archivo cuando quieras";
+  }
+
+  function buildMapUI(){
+    const opts=(sel,extra)=>{ let h=extra?'<option value="__none">— ninguna —</option>':""; HEADERS.forEach((x,i)=>h+=`<option value="${i}">${esc(x)}</option>`); sel.innerHTML=h; };
+    const S={sku:$("#colSku"),name:$("#colName"),brand:$("#colBrand"),stock:$("#colStock"),prov:$("#colProv")};
+    Object.entries(S).forEach(([k,sel])=>opts(sel,k==="prov"||k==="sku"));
+    const saved=load(LS_MAP,null);
+    const set=(sel,i)=>{ if(i>=0)sel.value=String(i); };
+    if(saved && saved.headers && saved.headers.join("|")===HEADERS.join("|")){
+      set(S.sku,saved.sku);set(S.name,saved.name);set(S.brand,saved.brand);set(S.stock,saved.stock);set(S.prov,saved.prov);
+    }else{
+      set(S.sku,guessCol(HEADERS,["sku","codigo","cod","identificador de variante","barcode","ean"]));
+      set(S.name,guessCol(HEADERS,["nombre","name","titulo","producto","descripcion"]));
+      set(S.brand,guessCol(HEADERS,["marca","brand","fabricante"]));
+      set(S.stock,guessCol(HEADERS,["stock","cantidad","existencia","disponible"]));
+      set(S.prov,guessCol(HEADERS,["proveedor","supplier","distribuidor"]));
+    }
+  }
+
+  $("#applyMap").addEventListener("click",()=>{
+    const gv=id=>$(id).value;
+    const iSku=gv("#colSku"),iName=gv("#colName"),iBrand=gv("#colBrand"),iStock=gv("#colStock"),iProv=gv("#colProv");
+    if(iStock==="__none"||iStock===""){toast("Elegí la columna de stock.");return;}
+    save(LS_MAP,{headers:HEADERS,sku:+iSku||-1,name:+iName||-1,brand:+iBrand||-1,stock:+iStock,prov:iProv==="__none"?-1:(+iProv)});
+    const ff=$("#ffill").checked;
+    let lastBrand="",lastName="";
+    ITEMS=RAW.map((o,idx)=>{
+      const H=HEADERS;
+      let name=iName!=="__none"?o[H[iName]]:"";
+      let brand=iBrand!=="__none"?o[H[iBrand]]:"";
+      if(ff){ if(!name)name=lastName; else lastName=name; if(!brand)brand=lastBrand; else lastBrand=brand; }
+      const sku=(iSku!=="__none"?o[H[iSku]]:"")||("row-"+idx);
+      const prov=iProv!=="__none"?o[H[iProv]]:"";
+      return { sku:sku.toString().trim(), name:(name||"(sin nombre)").trim(), brand:(brand||"").trim(), prov:(prov||"").trim(), actual:toInt(o[H[iStock]]) };
+    }).filter(x=>x.name||x.sku);
+    // dedupe by sku keeping summed stock? -> keep as-is (variantes = filas distintas)
+    brandDisplay={}; ITEMS.forEach(it=>{ if(it.brand) brandDisplay[norm(it.brand)]=it.brand; });
+    renderAll();
+    switchTab("piso");
+    toast(ITEMS.length+" artículos cargados.");
+  });
+
+  /* ---------- Reposición calc ---------- */
+  function needOf(it){ const p=piso[it.sku]; if(p==null)return null; const n=p-it.actual; return n>0?n:0; }
+
+  /* ---------- TAB 2: PISO ---------- */
+  function renderPiso(){
+    const q=norm($("#pisoSearch").value);
+    const onlyUnset=$("#pisoOnlyUnset").checked;
+    const rows=ITEMS.filter(it=>{
+      if(onlyUnset && piso[it.sku]!=null)return false;
+      if(!q)return true;
+      return norm(it.name).includes(q)||norm(it.sku).includes(q)||norm(it.brand).includes(q);
+    });
+    // ordenar por la columna elegida
+    if(pisoSort.col){
+      const keyf=it=>{
+        switch(pisoSort.col){
+          case "name": return norm(it.name);
+          case "brand": return norm(it.brand);
+          case "actual": return it.actual;
+          case "piso": return piso[it.sku]==null?-Infinity:piso[it.sku];
+          case "need": { const n=needOf(it); return n==null?-Infinity:n; }
+        }
+        return "";
+      };
+      rows.sort((a,b)=>{ const x=keyf(a),y=keyf(b); return x<y?-pisoSort.dir : x>y?pisoSort.dir : 0; });
+    }
+    $$("#pisoTable thead th[data-sort]").forEach(th=>{
+      const base=th.dataset.label||(th.dataset.label=th.textContent);
+      th.textContent=base+(pisoSort.col===th.dataset.sort?(pisoSort.dir>0?" \u2191":" \u2193"):"");
+    });
+    const body=$("#pisoBody");
+    body.innerHTML=rows.map(it=>{
+      const p=piso[it.sku];
+      const need=needOf(it);
+      let repone= p==null?'<span class="badge-ok">—</span>' : (need>0?`<span class="badge-need">${need}</span>`:'<span class="badge-ok">ok</span>');
+      const act = it.actual<0?`<span class="neg">${it.actual}</span>`:it.actual;
+      return `<tr data-sku="${esc(it.sku)}">
+        <td class="name"><b>${esc(it.name)}</b><small>${esc(it.sku)}</small></td>
+        <td>${it.brand?`<span class="pill">${esc(it.brand)}</span>`:'<span class="badge-ok">—</span>'}</td>
+        <td class="num">${act}</td>
+        <td class="num"><input class="cellinput ${p!=null?'set':''}" type="number" min="0" step="1" value="${p!=null?p:""}" placeholder="—"></td>
+        <td class="num">${repone}</td>
+      </tr>`;
+    }).join("")||`<tr><td colspan="5" class="empty">Sin resultados.</td></tr>`;
+
+    body.querySelectorAll("input.cellinput").forEach(inp=>{
+      inp.addEventListener("change",()=>{
+        const sku=inp.closest("tr").dataset.sku;
+        const v=inp.value.trim();
+        if(v===""){ delete piso[sku]; } else { piso[sku]=Math.max(0,toInt(v)); }
+        save(LS_PISO,piso);
+        inp.classList.toggle("set",v!=="");
+        renderPiso(); updateBadges(); renderOrden();
+      });
+    });
+    const withPiso=ITEMS.filter(it=>piso[it.sku]!=null).length;
+    $("#pisoCount").textContent=`${rows.length} mostrados · ${withPiso}/${ITEMS.length} con piso definido`;
+  }
+  $("#pisoSearch").addEventListener("input",renderPiso);
+  $("#pisoOnlyUnset").addEventListener("change",renderPiso);
+
+  $("#bulkPisoBtn").addEventListener("click",()=>{
+    const q=norm($("#pisoSearch").value);
+    const onlyUnset=$("#pisoOnlyUnset").checked;
+    const rows=ITEMS.filter(it=>{
+      if(onlyUnset && piso[it.sku]!=null)return false;
+      if(!q)return true;
+      return norm(it.name).includes(q)||norm(it.sku).includes(q)||norm(it.brand).includes(q);
+    });
+    if(!rows.length){toast("No hay filas filtradas.");return;}
+    const v=prompt(`Fijar stock de piso = ? para los ${rows.length} artículos filtrados:`,"3");
+    if(v==null)return;
+    const n=Math.max(0,toInt(v));
+    rows.forEach(it=>piso[it.sku]=n);
+    save(LS_PISO,piso);
+    renderPiso();updateBadges();renderOrden();
+    toast(`Piso = ${n} aplicado a ${rows.length} artículos.`);
+  });
+
+  $("#exportPisoBtn").addEventListener("click",()=>{
+    const lines=["sku,nombre,marca,stock_actual,stock_piso"];
+    ITEMS.forEach(it=>{ const p=piso[it.sku]; lines.push([csv(it.sku),csv(it.name),csv(it.brand),it.actual,p!=null?p:""].join(",")); });
+    download("stock_piso.csv",lines.join("\n"));
+  });
+  $("#importPisoBtn").addEventListener("click",()=>$("#importPisoFile").click());
+  $("#importPisoFile").addEventListener("change",ev=>{
+    const f=ev.target.files[0]; if(!f)return;
+    const r=new FileReader();
+    r.onload=()=>{
+      const rows=parseCSV(r.result); if(rows.length<2){toast("CSV vacío.");return;}
+      const H=rows[0].map(norm); const iSku=H.findIndex(h=>h.includes("sku")); const iPiso=H.findIndex(h=>h.includes("piso"));
+      if(iSku<0||iPiso<0){toast("El CSV necesita columnas sku y stock_piso.");return;}
+      let n=0; rows.slice(1).forEach(r=>{ const sku=(r[iSku]||"").trim(); const v=(r[iPiso]||"").trim(); if(sku&&v!==""){piso[sku]=Math.max(0,toInt(v));n++;} });
+      save(LS_PISO,piso); renderAll(); toast(`${n} pisos importados.`);
+    };
+    r.readAsText(f,"UTF-8"); ev.target.value="";
+  });
+
+  /* ---------- TAB 3: PROVEEDORES ---------- */
+  function brandsAgg(){
+    const m={}; // norm -> {display,count}
+    ITEMS.forEach(it=>{ if(!it.brand)return; const k=norm(it.brand); if(!m[k])m[k]={display:it.brand,count:0}; m[k].count++; });
+    return m;
+  }
+  function renderProv(){
+    const agg=brandsAgg();
+    const q=norm($("#provSearch").value);
+    const onlyUnset=$("#provOnlyUnset").checked;
+    const echoOnly=$("#provEchoOnly").checked;
+    const isEcho=k=>!!(provMap[k] && norm(provMap[k])===k);   // proveedor idéntico a la marca
+    const keys=Object.keys(agg).sort((a,b)=>agg[b].count-agg[a].count);
+    const body=$("#provBody");
+    const rows=keys.filter(k=>{
+      if(onlyUnset && provMap[k])return false;
+      if(echoOnly && !isEcho(k))return false;
+      if(!q)return true;
+      return norm(agg[k].display).includes(q);
+    });
+    body.innerHTML=rows.map(k=>`<tr data-k="${esc(k)}">
+      <td><b style="font-weight:500">${esc(agg[k].display)}</b></td>
+      <td class="num">${agg[k].count}</td>
+      <td><input class="ptext ${isEcho(k)?'echo':''}" type="text" value="${esc(provMap[k]||"")}" placeholder="Nombre del proveedor / distribuidor"></td>
+    </tr>`).join("")||`<tr><td colspan="3" class="empty">Sin marcas para mostrar.</td></tr>`;
+    body.querySelectorAll("input.ptext").forEach(inp=>{
+      inp.addEventListener("change",()=>{
+        const k=inp.closest("tr").dataset.k; const v=inp.value.trim();
+        if(v)provMap[k]=v; else delete provMap[k];
+        save(LS_PROV,provMap); updateBadges(); renderOrden();
+        inp.classList.toggle("echo",isEcho(k));
+      });
+    });
+    const mapped=keys.filter(k=>provMap[k]).length;
+    const review=keys.filter(k=>!provMap[k]||isEcho(k)).length;
+    $("#provCount").textContent=`${keys.length} marcas · ${mapped} con proveedor · ${review} a revisar (vacío o = marca)`;
+  }
+  $("#provSearch").addEventListener("input",renderProv);
+  $("#provOnlyUnset").addEventListener("change",renderProv);
+  $("#provEchoOnly").addEventListener("change",renderProv);
+
+  function provOf(it){
+    const p=provMap[norm(it.brand)];
+    if(p) return p;                 // el mapa Marca→Proveedor que cargaste en la pestaña 3 SIEMPRE manda
+    if(it.prov) return it.prov;     // respaldo: proveedor del CSV, solo si esa marca no está mapeada
+    return "(sin proveedor)";
+  }
+
+  /* ---------- TAB 4: ORDENES ---------- */
+  // cantidad efectiva a pedir: override manual si existe, si no el cálculo automático (piso - actual)
+  function qtyOf(it){ const o=pedir[it.sku]; if(o!=null)return o; return needOf(it); }
+  let ORDER_GROUPS=[]; // [{key,gi,items:[{it,auto,qty,overridden}]}]
+
+  function renderOrden(){
+    const by=$("#groupBy").value; // prov | brand
+    const stats=$("#ordenStats"), body=$("#ordenBody");
+
+    if(!ITEMS.length){ ORDER_GROUPS=[]; stats.innerHTML=""; body.innerHTML=`<div class="empty"><b>Todavía no cargaste stock</b>Subí el CSV en la pestaña 1.</div>`; return; }
+
+    // el conjunto de artículos de la orden lo define la necesidad AUTOMÁTICA (piso - actual > 0);
+    // la cantidad a pedir de cada uno es editable.
+    const rows=ITEMS.map(it=>({it,auto:needOf(it)}))
+      .filter(x=>x.auto!=null && x.auto>0)
+      .map(x=>({ it:x.it, auto:x.auto, qty:(pedir[x.it.sku]!=null?pedir[x.it.sku]:x.auto), overridden:pedir[x.it.sku]!=null }));
+
+    if(!rows.length){ ORDER_GROUPS=[]; stats.innerHTML=""; body.innerHTML=`<div class="empty"><b>No hay nada para reponer</b>Ningún artículo con piso definido está por debajo de su objetivo. Definí stock de piso en la pestaña 2.</div>`; return; }
+
+    const gm={};
+    rows.forEach(r=>{ const key=by==="prov"?provOf(r.it):(r.it.brand||"(sin marca)"); (gm[key]=gm[key]||[]).push(r); });
+    // orden de grupos por necesidad AUTOMÁTICA (estable: no se reordena al editar cantidades), luego alfabético
+    const keys=Object.keys(gm).sort((a,b)=>{
+      const ua=gm[b].reduce((s,x)=>s+x.auto,0)-gm[a].reduce((s,x)=>s+x.auto,0);
+      return ua!==0?ua:a.localeCompare(b);
+    });
+    ORDER_GROUPS=keys.map((k,gi)=>({ key:k, gi, items:gm[k].sort((a,b)=>{
+      const c=norm(a.it.brand||"").localeCompare(norm(b.it.brand||""));
+      return c!==0?c:norm(a.it.name).localeCompare(norm(b.it.name));
+    }) }));
+
+    body.innerHTML=ORDER_GROUPS.map(g=>{
+      const units=g.items.reduce((s,x)=>s+x.qty,0);
+      return `<div class="grouphead"><h3>${esc(g.key)}</h3><div class="meta"><b>${g.items.length}</b> artículos · <b class="gunits" data-gi="${g.gi}">${units}</b> unidades</div></div>
+      <div class="tablewrap" style="max-height:none;margin-top:8px">
+      <table><thead><tr><th>Artículo</th><th>SKU</th><th>Marca</th><th class="num">Actual</th><th class="num">Piso</th><th class="num">Auto</th><th class="num">Pedir</th></tr></thead>
+      <tbody>${g.items.map(({it,auto,qty,overridden})=>`<tr>
+        <td class="name"><b>${esc(it.name)}</b></td>
+        <td><small style="color:var(--muted)">${esc(it.sku)}</small></td>
+        <td>${esc(it.brand||"—")}</td>
+        <td class="num">${it.actual<0?`<span class="neg">${it.actual}</span>`:it.actual}</td>
+        <td class="num">${piso[it.sku]}</td>
+        <td class="num" style="color:var(--muted)">${auto}</td>
+        <td class="num"><input class="cellinput pedir ${overridden?'set':''}" type="number" min="0" step="1" data-sku="${esc(it.sku)}" value="${qty}"></td></tr>`).join("")}</tbody></table></div>`;
+    }).join("");
+
+    body.querySelectorAll("input.pedir").forEach(inp=>{
+      inp.addEventListener("change",()=>{
+        const sku=inp.dataset.sku, v=inp.value.trim();
+        if(v==="") delete pedir[sku]; else pedir[sku]=Math.max(0,toInt(v));
+        save(LS_PEDIR,pedir);
+        inp.classList.toggle("set",pedir[sku]!=null);
+        recalcOrderTotals();
+      });
+    });
+
+    recalcOrderTotals();
+  }
+
+  function recalcOrderTotals(){
+    let total=0;
+    ORDER_GROUPS.forEach(g=>{
+      const u=g.items.reduce((s,x)=>s+(pedir[x.it.sku]!=null?pedir[x.it.sku]:x.auto),0);
+      const el=document.querySelector(`.gunits[data-gi="${g.gi}"]`);
+      if(el)el.textContent=u;
+      total+=u;
+    });
+    const lines=ORDER_GROUPS.reduce((s,g)=>s+g.items.length,0);
+    $("#ordenStats").innerHTML=`
+      <div class="stat"><div class="k">Grupos</div><div class="v mag">${ORDER_GROUPS.length}</div></div>
+      <div class="stat"><div class="k">Artículos a pedir</div><div class="v">${lines}</div></div>
+      <div class="stat"><div class="k">Unidades totales</div><div class="v">${total}</div></div>`;
+    const by=$("#groupBy").value;
+    $("#printSub").textContent=`Agrupado por ${by==="prov"?"proveedor":"marca"} · ${new Date().toLocaleDateString("es-AR")} · ${lines} artículos · ${total} unidades`;
+  }
+  $("#groupBy").addEventListener("change",renderOrden);
+
+  $("#resetPedirBtn").addEventListener("click",()=>{
+    if(!Object.keys(pedir).length){ toast("No hay cantidades editadas."); return; }
+    if(!confirm("¿Volver todas las cantidades a la reposición automática (piso − actual)? Se pierden los ajustes manuales de Pedir.")) return;
+    pedir={}; save(LS_PEDIR,pedir); renderOrden(); toast("Cantidades restablecidas a automático.");
+  });
+
+  $("#exportOrdenBtn").addEventListener("click",()=>{
+    const by=$("#groupBy").value;
+    const rows=ITEMS.map(it=>({it,auto:needOf(it)}))
+      .filter(x=>x.auto!=null && x.auto>0)
+      .map(x=>({ it:x.it, qty:(pedir[x.it.sku]!=null?pedir[x.it.sku]:x.auto) }))
+      .filter(x=>x.qty>0);
+    if(!rows.length){toast("Nada para exportar.");return;}
+    const head=(by==="prov"?"proveedor":"marca")+",sku,nombre,marca,stock_actual,stock_piso,pedir";
+    const lines=[head];
+    rows.sort((a,b)=>b.qty-a.qty).forEach(({it,qty})=>{
+      const grp=by==="prov"?provOf(it):(it.brand||"(sin marca)");
+      lines.push([csv(grp),csv(it.sku),csv(it.name),csv(it.brand),it.actual,piso[it.sku],qty].join(","));
+    });
+    download(`orden_compra_${by}.csv`,lines.join("\n"));
+  });
+  $("#printOrdenBtn").addEventListener("click",()=>window.print());
+
+  /* ---------- helpers ---------- */
+  function csv(v){ v=(v==null?"":v.toString()); return /[",\n;]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }
+  function download(name,content){
+    const blob=new Blob([content],{type:"text/csv;charset=utf-8;"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+  }
+
+  function updateBadges(){
+    $("#nPiso").textContent=ITEMS.filter(it=>piso[it.sku]!=null).length;
+    $("#nProv").textContent=Object.keys(brandsAgg()).filter(k=>provMap[k]).length;
+    const need=ITEMS.map(needOf).filter(n=>n!=null&&n>0).length;
+    $("#nOrden").textContent=need;
+    $("#statechip").innerHTML = ITEMS.length
+      ? `<b>${ITEMS.length}</b> artículos · <b>${need}</b> a reponer`
+      : "Sin datos cargados";
+  }
+
+  function renderAll(){ renderPiso(); renderProv(); renderOrden(); updateBadges(); }
+
+  /* ---------- tabs ---------- */
+  function switchTab(name){
+    $$("#tabs button").forEach(b=>b.classList.toggle("active",b.dataset.tab===name));
+    ["cargar","piso","prov","orden"].forEach(t=>$("#tab-"+t).classList.toggle("hidden",t!==name));
+    if(name==="orden")renderOrden();
+  }
+  $$("#tabs button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+
+  // ordenamiento de la tabla Stock de piso al tocar una cabecera
+  $$("#pisoTable thead th[data-sort]").forEach(th=>{
+    th.addEventListener("click",()=>{
+      const c=th.dataset.sort;
+      if(pisoSort.col===c) pisoSort.dir=-pisoSort.dir;
+      else { pisoSort.col=c; pisoSort.dir=(c==="name"||c==="brand")?1:-1; }
+      renderPiso();
+    });
+  });
+
+  updateBadges();
+})();
+</script>
+</body>
+</html>
